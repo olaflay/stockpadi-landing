@@ -22,11 +22,13 @@ function renderHeadHtml(head: SeoHead): string {
     `<meta property="og:image:width" content="${head.ogImageWidth}" />`,
     `<meta property="og:image:height" content="${head.ogImageHeight}" />`,
     `<meta property="og:image:alt" content="${head.ogImageAlt}" />`,
+    `<meta property="og:image:type" content="image/png" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:url" content="${head.twitterUrl}" />`,
     `<meta name="twitter:title" content="${head.title}" />`,
     `<meta name="twitter:description" content="${head.description}" />`,
     `<meta name="twitter:image" content="${head.ogImage}" />`,
+    `<meta name="twitter:image:alt" content="${head.ogImageAlt}" />`,
     `<script type="application/ld+json">${head.jsonLd}</script>`,
   ].join('\n    ');
 }

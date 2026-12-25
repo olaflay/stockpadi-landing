@@ -271,8 +271,8 @@ button:focus-visible, a:focus-visible {
  * Hero Section (Scaled Down, No Pills, No Status Dots)
  * ----------------------------------------------------------- */
 .landing-hero {
-  padding-top: 156px;
-  padding-bottom: 64px;
+  padding-top: clamp(96px, 11vw, 116px);
+  padding-bottom: 56px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -284,6 +284,7 @@ button:focus-visible, a:focus-visible {
 }
 
 .hero-headline {
+  text-wrap: balance;
   font-size: clamp(28px, 3.6vw, 42px);
   max-width: 700px;
   line-height: 1.18;
@@ -400,7 +401,7 @@ button:focus-visible, a:focus-visible {
 .hero-stage-container {
   width: 100%;
   max-width: 720px;
-  margin: 32px auto 0;
+  margin: 20px auto 0;
 }
 
 .final-cta-section .final-cta-card {

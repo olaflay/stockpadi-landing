@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FAQ_LIST } from '../data/content';
 import { getBusinessName } from '../config/env';
+import { trackEvent } from '../analytics/ga4';
 
 export const FaqSection: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(FAQ_LIST[0]?.id || null);
@@ -8,7 +9,11 @@ export const FaqSection: React.FC = () => {
   const brandDisplay = brand;
 
   const toggle = (id: string) => {
-    setOpenId((prev) => (prev === id ? null : id));
+    setOpenId((prev) => {
+      const next = prev === id ? null : id;
+      trackEvent('faq_toggle', { faq_id: id, action: next ? 'open' : 'close' });
+      return next;
+    });
   };
 
   return (

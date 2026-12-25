@@ -42,7 +42,7 @@ export const DynamicJsonLd = () => {
     }
     canonical.href = head.canonical;
 
-    // 2. OpenGraph, Twitter, robots — update in place or create
+    // 2. OpenGraph, Twitter, robots: update in place or create
     const setMeta = (name: string, content: string, isProperty = false) => {
       const selector = isProperty ? `meta[property="${name}"]` : `meta[name="${name}"]`;
       let meta = document.querySelector<HTMLMetaElement>(selector);
@@ -65,11 +65,13 @@ export const DynamicJsonLd = () => {
     setMeta('og:image:width', head.ogImageWidth, true);
     setMeta('og:image:height', head.ogImageHeight, true);
     setMeta('og:image:alt', head.ogImageAlt, true);
+    setMeta('og:image:type', 'image/png', true);
     setMeta('twitter:card', 'summary_large_image');
     setMeta('twitter:url', head.twitterUrl);
     setMeta('twitter:title', head.title);
     setMeta('twitter:description', head.description);
     setMeta('twitter:image', head.ogImage);
+    setMeta('twitter:image:alt', head.ogImageAlt);
     setMeta('robots', head.robots);
 
     // 3. Normalize to a single JSON-LD node: the build bakes an identical graph

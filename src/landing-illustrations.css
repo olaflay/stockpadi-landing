@@ -1,163 +1,181 @@
-.hero-illustration {
-  --art-dark: var(--color-brand-accent-hover);
-  --art-green: var(--color-brand-accent);
-  --art-light: var(--color-brand-container);
-  --art-mid: color-mix(in srgb, var(--art-green) 20%, var(--art-light));
+/* Clean hero showcase: transparent 3D clay vendor + real app UI phone preview */
+@keyframes hero-float-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-showcase {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 2 / 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 40px);
+  height: clamp(250px, 38vw, 365px);
+  padding: clamp(18px, 3vw, 28px) clamp(16px, 4vw, 40px) 0;
   overflow: hidden;
   border-radius: var(--shape-xl);
-  background: radial-gradient(ellipse at 41% 42%, var(--color-surface) 0%, var(--art-light) 78%);
-  color: var(--art-dark);
+  background: radial-gradient(
+    ellipse at 52% 45%,
+    var(--color-surface) 0%,
+    var(--color-brand-container) 100%
+  );
 }
 
-.hero-illustration > div { position: absolute; }
-
-.hero-art-orbit {
-  inset: 12% 13% 14%;
-  border: 1px dashed var(--art-mid);
+.hero-showcase-glow {
+  position: absolute;
+  inset: 10% 15% 0;
+  z-index: 0;
   border-radius: 50%;
-  transform: rotate(-9deg);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-brand-accent) 18%, transparent) 0%,
+    transparent 68%
+  );
+  filter: blur(24px);
+  pointer-events: none;
 }
 
-.hero-art-ground {
-  z-index: -1;
-  inset: auto 14% 12%;
-  height: 6%;
-  background: var(--art-mid);
+.hero-showcase-vendor {
+  position: relative;
+  z-index: 2;
+  align-self: flex-end;
+  width: clamp(128px, 30vw, 212px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  animation: hero-float-in 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.hero-vendor-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+}
+
+.hero-showcase-phone {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: clamp(148px, 33vw, 224px);
+  flex-shrink: 0;
+  margin-bottom: -14px;
+  border: 5px solid #1a2120;
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(10, 48, 34, 0.18);
+  animation: hero-float-in 520ms cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards;
+}
+
+.hero-phone-statusbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 22px;
+  padding: 0 12px;
+  background: #ffffff;
+  color: #131718;
+  font-size: 9px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.hero-phone-camera {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
+  transform: translateX(-50%);
+  background: #0d1110;
 }
 
-.hero-art-store {
-  inset: 32% auto 15% 16%;
-  width: 33%;
-  background: var(--art-light);
-  border: 1px solid var(--art-mid);
-  border-radius: var(--shape-md);
-  box-shadow: 0 9px 22px color-mix(in srgb, var(--art-green) 13%, transparent);
+.hero-phone-indicators {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0.85;
 }
 
-.hero-art-awning {
-  position: absolute;
-  inset: -13% -8% auto;
-  height: 33%;
-  background: repeating-linear-gradient(90deg, var(--art-green) 0 13%, var(--art-mid) 13% 25%);
-  clip-path: polygon(10% 0, 90% 0, 100% 65%, 100% 100%, 0 100%, 0 65%);
-  border-radius: 0 0 var(--shape-sm) var(--shape-sm);
+.hero-phone-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
 }
 
-.hero-art-window {
-  position: absolute;
-  inset: 29% 52% 23% 12%;
-  display: grid;
-  place-items: center;
-  color: var(--art-green);
-  background: var(--color-surface);
-  border-radius: var(--shape-sm);
-}
-
-.hero-art-window svg { width: 44%; height: auto; }
-
-.hero-art-door {
-  position: absolute;
-  inset: 29% 12% 0 61%;
-  background: var(--art-mid);
-  border-radius: var(--shape-sm) var(--shape-sm) 0 0;
-}
-
-.hero-art-phone {
-  inset: 10% auto 13% 48%;
-  width: 22%;
-  padding: 3% 2%;
-  border: clamp(2px, .6vw, 5px) solid var(--art-dark);
-  border-radius: clamp(12px, 3vw, 26px);
-  background: var(--color-surface);
-  box-shadow: 0 10px 25px color-mix(in srgb, var(--art-green) 23%, transparent);
-  transform: rotate(-8deg);
-}
-
-.hero-art-phone-top { display: flex; align-items: center; gap: 9%; margin-bottom: 9%; }
-.hero-art-phone-top svg { width: 18%; height: auto; }
-.hero-art-phone-top span { width: 45%; height: .22em; border-radius: 1em; background: var(--art-mid); }
-.hero-art-sale { display: grid; gap: 14%; height: 32%; padding: 8%; border-radius: var(--shape-xs); background: var(--art-light); }
-.hero-art-sale span { width: 55%; border-radius: var(--shape-xs); background: var(--art-mid); }
-.hero-art-sale span:first-child { width: 75%; background: var(--art-green); }
-.hero-art-line { width: 85%; height: 4%; margin-top: 7%; background: var(--art-mid); border-radius: 1em; }
-.hero-art-line + .hero-art-line { width: 62%; }
-.hero-art-confirm { position: absolute; bottom: 8%; right: 9%; display: grid; place-items: center; width: 22%; aspect-ratio: 1; border-radius: 50%; color: var(--color-brand-accent-contrast); background: var(--art-green); }
-.hero-art-confirm svg { width: 60%; height: auto; }
-
-.hero-art-receipt {
-  inset: 39% auto auto 70%;
-  display: grid;
-  gap: 9%;
-  width: 13%;
-  height: 33%;
-  padding: 2%;
-  transform: rotate(13deg);
-  border-radius: var(--shape-xs);
-  background: var(--color-surface);
-  box-shadow: 0 7px 16px color-mix(in srgb, var(--art-green) 20%, transparent);
-}
-
-.hero-art-receipt svg { width: 43%; height: auto; }
-.hero-art-receipt span { width: 78%; height: .22em; border-radius: 1em; background: var(--art-mid); }
-.hero-art-receipt span:last-child { width: 58%; }
-.hero-art-offline { inset: 21% 12% auto auto; display: grid; place-items: center; width: 7%; aspect-ratio: 1; border-radius: 50%; background: var(--art-mid); }
-.hero-art-offline svg { width: 50%; height: auto; }
-
-.landing-motif {
-  --motif-base: var(--color-brand-container);
-  --motif-ink: var(--color-on-brand-container);
+/* Final CTA transparent 3D storefront floating inside a soft circular halo */
+.landing-store-motif {
   position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
-  overflow: hidden;
-  width: 100%;
-  height: 100%;
-  background: var(--motif-base);
-  color: var(--motif-ink);
-}
-
-.landing-motif--stock { --motif-base: #ddeaf7; --motif-ink: #244f72; }
-.landing-motif--receipt { --motif-base: #f3ead6; --motif-ink: #694c25; }
-.motif-orbit { position: absolute; inset: 20% 17%; border: 1px dashed currentColor; border-radius: 50%; opacity: .35; transform: rotate(-18deg); }
-.motif-tile { display: grid; place-items: center; width: min(47%, 5rem); aspect-ratio: 1; border-radius: var(--shape-md); background: var(--color-surface); transform: rotate(-10deg); box-shadow: 0 5px 14px color-mix(in srgb, currentColor 17%, transparent); }
-.motif-tile svg { width: 55%; height: auto; }
-.motif-spark { position: absolute; width: 7%; aspect-ratio: 1; background: currentColor; border-radius: 50%; inset: 22% 23% auto auto; opacity: .45; }
-
-.motif-ready {
-  position: absolute;
-  inset: auto 22% 21% auto;
-  display: grid;
-  place-items: center;
-  width: 24%;
+  width: min(100%, 13rem);
   aspect-ratio: 1;
-  border: 2px solid var(--motif-base);
   border-radius: 50%;
-  background: var(--color-brand-accent);
-  color: var(--color-brand-accent-contrast);
+  background: var(--color-brand-container);
+  justify-self: end;
 }
 
-.motif-ready svg { width: 62%; height: auto; }
+.landing-store-halo {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-brand-accent) 20%, transparent) 0%,
+    transparent 70%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.landing-store-img {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  user-select: none;
+}
 
 .final-cta-section .final-cta-card {
-  grid-template-columns: minmax(0, 1fr) minmax(6rem, .5fr);
-  gap: clamp(16px, 5vw, 64px);
+  grid-template-columns: minmax(0, 1fr) minmax(7rem, 0.45fr);
+  gap: clamp(16px, 5vw, 56px);
   align-items: center;
 }
 
-.final-cta-card > .landing-motif {
-  height: auto;
-  aspect-ratio: 1;
-  max-width: 13rem;
-  justify-self: end;
-  border-radius: var(--shape-xl);
+@media (max-width: 540px) {
+  .hero-showcase {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .final-cta-section .final-cta-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing-store-motif {
+    width: min(46%, 8.5rem);
+    justify-self: start;
+  }
 }
 
-@media (max-width: 540px) {
-  .final-cta-section .final-cta-card { grid-template-columns: minmax(0, 1fr); }
-  .final-cta-card > .landing-motif { width: min(38%, 7rem); justify-self: start; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-showcase-vendor,
+  .hero-showcase-phone {
+    animation: none;
+  }
 }

@@ -9,9 +9,14 @@ import { FinalCta } from './components/FinalCta';
 import { Footer } from './components/Footer';
 import { MobileFloatingBar } from './components/MobileFloatingBar';
 import { DynamicJsonLd } from './components/DynamicJsonLd';
+import { initGa4, trackEvent } from './analytics/ga4';
 
 export function App() {
   const [showMobileBar, setShowMobileBar] = useState(false);
+
+  useEffect(() => {
+    initGa4();
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -42,6 +47,7 @@ export function App() {
   };
 
   const handleRegister = (location: string) => {
+    trackEvent('registration_cta_clicked', { location });
     window.dispatchEvent(
       new CustomEvent('registration_cta_clicked', { detail: { location } })
     );

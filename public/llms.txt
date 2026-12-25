@@ -20,7 +20,7 @@
 
 ## Key pages
 
-- [Home](/) — product overview, verified capabilities, limitations, and registration.
+- [Home](/) - product overview, verified capabilities, limitations, and registration.
 - [How it works](/#how-it-works)
 - [Features](/#features)
 - [FAQ](/#faq)
